@@ -1,0 +1,6 @@
+export const MAP_DATA=Object.freeze([
+  Object.freeze({mapId:'map_01',displayName:'감염된 전초기지',description:'폐허가 된 군사 전초기지. 네 번의 보스전을 돌파하고 감염 군체의 지배자를 제거하세요.',previewImage:'',sceneId:'test_map',totalWaves:20,unlockedByDefault:true,unlockRequirement:null,bossIds:['brute','hive_tyrant','stalker_queen','map1_overlord'],enemyPool:['normal','runner','enhanced','ranged','tank','bomber','bulwark','leaper','caller'],supplyLootTableId:'map1_supply',difficulty:'NORMAL → NIGHTMARE',implemented:true,comingSoon:false,sortOrder:1}),
+  Object.freeze({mapId:'map_02',displayName:'격리 구역',description:'봉쇄선 너머의 미확인 감염 지대.',previewImage:'',sceneId:'quarantine_map',totalWaves:20,unlockedByDefault:false,unlockRequirement:{type:'previousMapClear',requiredMapId:'map_01',requiredWave:20,requiredClear:true},bossIds:[],enemyPool:[],supplyLootTableId:'map2_supply',difficulty:'UNKNOWN',implemented:false,comingSoon:true,sortOrder:2}),
+  Object.freeze({mapId:'map_03',displayName:'기밀 구역',description:'추후 공개될 작전 지역입니다.',previewImage:'',sceneId:null,totalWaves:20,unlockedByDefault:false,unlockRequirement:{type:'developerUnlock'},bossIds:[],enemyPool:[],supplyLootTableId:null,difficulty:'CLASSIFIED',implemented:false,comingSoon:true,sortOrder:3}),
+])
+export const getMapData=(id)=>MAP_DATA.find(map=>map.mapId===id)||MAP_DATA[0]

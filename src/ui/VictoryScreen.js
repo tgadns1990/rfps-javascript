@@ -1,0 +1,4 @@
+export class VictoryScreen{
+  constructor(container,onContinue){this.element=document.createElement('div');this.element.className='victory-overlay';this.element.hidden=true;this.element.innerHTML=`<section class="victory-panel"><p class="section-number">RUN COMPLETE</p><h2>YOU SURVIVED</h2><p>Stage <strong>1</strong> Complete</p><button class="menu-button menu-button--primary" type="button">Continue</button></section>`;this.onClick=()=>onContinue?.();this.element.querySelector('button').addEventListener('click',this.onClick);container.append(this.element)}
+  show(stage=1){this.element.querySelector('p strong').textContent=stage;this.element.hidden=false}hide(){this.element.hidden=true}dispose(){this.element.querySelector('button').removeEventListener('click',this.onClick);this.element.remove()}
+}

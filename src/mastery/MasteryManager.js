@@ -1,0 +1,13 @@
+import { MASTERY_DEFINITIONS, getMasteryDefinition } from './MasteryData.js'
+const KEY='rogueFpsMasteryV1'
+export class MasteryManager{
+  constructor(storage=globalThis.localStorage){this.storage=storage;this.listeners=new Set();this.data=this.load()}
+  load(){try{const raw=JSON.parse(this.storage?.getItem(KEY)||'null')||{};return{version:1,progress:{},unlockedRewards:[],notifiedRewards:[],cosmetics:[],...raw}}catch{return{version:1,progress:{},unlockedRewards:[],notifiedRewards:[],cosmetics:[]}}}
+  save(){try{this.storage?.setItem(KEY,JSON.stringify(this.data))}catch{}this.listeners.forEach(fn=>fn(this.data))}
+  addProgress(category,id,amount=1,stats={}){const def=getMasteryDefinition(category,id);if(!def?.enabled||amount<0)return[];const p=this.data.progress[def.masteryId]||{value:0,stats:{}};p.value+=amount;Object.entries(stats).forEach(([key,value])=>{p.stats[key]=(p.stats[key]||0)+value});this.data.progress[def.masteryId]=p;const newly=[];def.tiers.forEach((reward,index)=>{const key=`${def.masteryId}:${index}`;if(p.value>=reward.requiredValue&&!this.data.unlockedRewards.includes(key)){this.data.unlockedRewards.push(key);if(reward.rewardType==='cosmetic'&&!this.data.cosmetics.includes(reward.rewardValue))this.data.cosmetics.push(reward.rewardValue);newly.push({...reward,key,tier:index+1,masteryId:def.masteryId,targetId:id})}});this.save();return newly}
+  get(category,id){const def=getMasteryDefinition(category,id);if(!def)return null;const p=this.data.progress[def.masteryId]||{value:0,stats:{}};const completed=def.tiers.filter(x=>p.value>=x.requiredValue).length;return{definition:def,value:p.value,stats:p.stats||{},completed,currentTier:completed,next:def.tiers[completed]||null,rewards:def.tiers.map((x,i)=>({...x,unlocked:p.value>=x.requiredValue,tier:i+1}))}}
+  getRewardValue(type,targetId){let total=0;MASTERY_DEFINITIONS.forEach(def=>def.tiers.forEach((reward,index)=>{if(reward.rewardType===type&&(!targetId||def.targetId===targetId)&&this.data.unlockedRewards.includes(`${def.masteryId}:${index}`))total+=Number(reward.rewardValue)||0}));return total}
+  getSummary(){const states=MASTERY_DEFINITIONS.map(d=>this.get(d.targetCategory,d.targetId)),enemy=states.filter(x=>x.definition.targetCategory==='enemies').reduce((n,x)=>n+x.completed,0),weapon=states.filter(x=>x.definition.targetCategory==='weapons').reduce((n,x)=>n+x.completed,0);return{enemy,weapon,total:enemy+weapon,max:MASTERY_DEFINITIONS.reduce((n,d)=>n+d.tiers.length,0)}}
+  markNotified(keys){keys.forEach(key=>{if(!this.data.notifiedRewards.includes(key))this.data.notifiedRewards.push(key)});this.save()}
+  subscribe(fn){this.listeners.add(fn);return()=>this.listeners.delete(fn)}
+}

@@ -1,0 +1,35 @@
+const skill=data=>Object.freeze({skillCategory:'active',classRestriction:'None',rarity:'rare',cooldown:24,duration:0,radius:0,damage:0,tickDamage:0,tickInterval:1,maximumStack:1,deploymentType:'ground',targetType:'area',worldModel:'device',icon:'◆',effectIds:[],upgradeLevel:0,masteryEnabled:true,upgradeEnabled:true,shopEnabled:true,supplyEnabled:true,bossRewardEnabled:true,...data})
+
+export const SKILL_DATA=Object.freeze({
+  frag_grenade:skill({skillId:'frag_grenade',displayName:'수류탄',rarity:'common',description:'범위 폭발과 넉백.',icon:'●',maximumStack:4,cooldown:1.2,damage:140,radius:6,fuseTime:2.5,deploymentType:'throw',effectIds:['explosion','knockback']}),
+  shrapnel_grenade:skill({skillId:'shrapnel_grenade',displayName:'파편 수류탄',description:'폭발 후 추가 파편 피해.',icon:'✺',maximumStack:3,cooldown:1.2,damage:200,radius:7.2,fuseTime:1.7,deploymentType:'throw',effectIds:['explosion','shrapnel']}),
+  shock_grenade:skill({skillId:'shock_grenade',displayName:'전기 수류탄',rarity:'epic',description:'최대 5명 연쇄 감전.',icon:'ϟ',maximumStack:3,cooldown:1.2,damage:140,radius:9.6,fuseTime:1.1,deploymentType:'throw',effectIds:['electric','chain']}),
+  gravity_grenade:skill({skillId:'gravity_grenade',displayName:'중력 수류탄',rarity:'legendary',description:'적을 끌어당기는 폭발 수류탄.',icon:'◉',maximumStack:2,cooldown:1.2,damage:160,radius:10.8,duration:2.4,fuseTime:.8,deploymentType:'throw',effectIds:['gravity','explosion']}),
+  time_collapse_device:skill({skillId:'time_collapse_device',displayName:'시간 붕괴 장치',rarity:'mythic',description:'6초 감속 후 기록 피해 35% 재현.',icon:'◴',cooldown:28,radius:7,duration:6,effectIds:['timeZone','echo']}),
+  auto_turret:skill({skillId:'auto_turret',displayName:'자동 포탑',rarity:'epic',description:'15초 동안 가장 가까운 적 자동 공격.',icon:'▲',cooldown:24,damage:20,radius:14,duration:15,tickInterval:.35,effectIds:['turret']}),
+  decoy_device:skill({skillId:'decoy_device',displayName:'유인 장치',description:'9초 동안 일반 적을 유인.',icon:'◎',cooldown:22,radius:12,duration:9,effectIds:['decoy']}),
+  gravity_field_generator:skill({skillId:'gravity_field_generator',displayName:'중력장 발생기',rarity:'epic',description:'5초간 적을 끌어당기고 종료 충격파.',icon:'◉',cooldown:26,damage:55,radius:8,duration:5,tickInterval:.15,effectIds:['gravityField','finalBlast']}),
+  flame_mine:skill({skillId:'flame_mine',displayName:'화염 지뢰',description:'접근 시 폭발하고 화염 지대 생성.',icon:'♨',cooldown:20,damage:65,tickDamage:7,tickInterval:.5,radius:5,duration:6,detectionRadius:2.5,maxInstances:2,effectIds:['mine','fireZone']}),
+  emergency_barrier:skill({skillId:'emergency_barrier',displayName:'긴급 방어막',rarity:'epic',description:'5초간 받는 피해 55% 감소.',icon:'⬡',cooldown:30,duration:5,deploymentType:'self',damageReduction:.55,effectIds:['barrier']}),
+  orbital_beacon:skill({skillId:'orbital_beacon',displayName:'궤도 폭격 신호기',rarity:'legendary',description:'경고 후 4회의 궤도 폭격.',icon:'⌖',cooldown:38,damage:60,radius:7,duration:3.55,warningTime:2.5,strikes:4,tickInterval:.35,maxRange:25,effectIds:['orbital']}),
+  healing_drone:skill({skillId:'healing_drone',displayName:'회복 드론',rarity:'epic',description:'12초간 최대 체력 비례 지속 회복.',icon:'✚',cooldown:36,duration:12,tickInterval:1,healPercent:.03,healCap:.3,deploymentType:'self',effectIds:['healDrone']}),
+  electric_field_emitter:skill({skillId:'electric_field_emitter',displayName:'전기장 방출기',rarity:'epic',description:'지속 감전 피해와 최초 진입 경직.',icon:'ϟ',cooldown:27,radius:6.5,duration:7,tickDamage:8,tickInterval:.5,slow:.25,effectIds:['electricField']}),
+  cooling_device:skill({skillId:'cooling_device',displayName:'냉각 장치',rarity:'epic',description:'넓은 범위 감속과 냉기 피해.',icon:'❄',cooldown:29,radius:9,duration:10,tickDamage:6,tickInterval:1,slow:.35,effectIds:['cooling']}),
+  blade_storm:skill({skillId:'blade_storm',displayName:'칼날 폭풍',rarity:'epic',classRestriction:'SwordMaster',description:'이동 가능한 회전 검기 폭풍.',icon:'✦',cooldown:32,radius:6,duration:4,tickDamage:28,tickInterval:.4,damage:65,deploymentType:'self',effectIds:['bladeStorm']}),
+  slash_mark:skill({skillId:'slash_mark',displayName:'참격 표식',rarity:'epic',classRestriction:'SwordMaster',description:'검 피해를 증폭하고 누적 피해를 폭발.',icon:'☾',cooldown:25,duration:8,radius:22,deploymentType:'target',effectIds:['slashMark']}),
+  shadowless_stance:skill({skillId:'shadowless_stance',displayName:'무영진',rarity:'legendary',classRestriction:'SwordMaster',description:'이동·공격속도 증가와 잔상 참격.',icon:'影',cooldown:35,duration:5,deploymentType:'self',effectIds:['shadowless']}),
+  tactical_scan:skill({skillId:'tactical_scan',displayName:'전술 스캔',rarity:'epic',classRestriction:'TacticalOperator',description:'고위협 적 약점을 스캔.',icon:'⌁',cooldown:28,radius:22,duration:8,deploymentType:'self',effectIds:['scan']}),
+  bullet_storm:skill({skillId:'bullet_storm',displayName:'탄환 폭풍',rarity:'legendary',classRestriction:'TacticalOperator',description:'6초간 총기 전투 성능 강화.',icon:'▥',cooldown:35,duration:6,deploymentType:'self',effectIds:['bulletStorm']}),
+  supply_flare:skill({skillId:'supply_flare',displayName:'보급 신호탄',rarity:'legendary',classRestriction:'TacticalOperator',description:'6초 후 전술 보급 요청.',icon:'⚑',cooldown:90,duration:6,maxRange:20,effectIds:['supplyFlare']}),
+  arrow_rain:skill({skillId:'arrow_rain',displayName:'화살비',rarity:'epic',classRestriction:'Ranger',description:'지정 지역에 5초간 화살비.',icon:'⇊',cooldown:32,damage:24,radius:7,duration:5,tickInterval:.25,maxRange:24,effectIds:['arrowRain']}),
+  binding_trap:skill({skillId:'binding_trap',displayName:'속박 덫',classRestriction:'Ranger',description:'접근한 적 무리를 강하게 감속.',icon:'⌘',cooldown:23,radius:6,duration:5,detectionRadius:3,maxInstances:2,effectIds:['bindingTrap']}),
+  eagle_eye:skill({skillId:'eagle_eye',displayName:'매의 눈',rarity:'legendary',classRestriction:'Ranger',description:'차징·탄속·약점 피해 강화.',icon:'◉',cooldown:34,duration:7,deploymentType:'self',effectIds:['eagleEye']}),
+  tesla_coil:skill({skillId:'tesla_coil',displayName:'테슬라 코일',rarity:'epic',classRestriction:'Engineer',description:'최대 5명 연쇄 전기 공격.',icon:'ϟ',cooldown:30,damage:22,radius:10,duration:12,tickInterval:.7,powerCost:35,effectIds:['tesla']}),
+  combat_drone_squadron:skill({skillId:'combat_drone_squadron',displayName:'전투 드론 편대',rarity:'legendary',classRestriction:'Engineer',description:'공격 드론 3대를 12초 소환.',icon:'✣',cooldown:38,damage:18,radius:12,duration:12,tickInterval:.55,powerCost:45,effectIds:['droneSquad']}),
+  fortification_device:skill({skillId:'fortification_device',displayName:'요새화 장치',rarity:'legendary',classRestriction:'Engineer',description:'주변 설치물 성능 강화.',icon:'▰',cooldown:35,radius:10,duration:10,powerCost:40,deploymentType:'self',effectIds:['fortify']}),
+})
+
+export const getSkillData=id=>SKILL_DATA[id]||null
+export const isSkillId=id=>Boolean(SKILL_DATA[id])
+export const classSkillAllowed=(skill,classId='unclassed')=>skill.classRestriction==='None'||({SwordMaster:'sword_master',TacticalOperator:'tactical_operator',Ranger:'ranger',Engineer:'engineer'}[skill.classRestriction]===classId)
+export const skillCandidatesForClass=(classId='unclassed')=>Object.values(SKILL_DATA).filter(s=>s.supplyEnabled&&classSkillAllowed(s,classId)&&!s.skillId.includes('grenade'))
